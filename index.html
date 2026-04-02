@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cary NC Robotics Grant Tracker — Open Grants for Non-Profit Community Teams</title>
+    <meta name="description" content="Track open and upcoming grants for non-profit community robotics teams in Cary, North Carolina. Live countdowns, eligibility info, and direct apply links.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Animated Background Particles -->
+    <div class="bg-particles" aria-hidden="true">
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+    </div>
+
+    <!-- Hero Section -->
+    <header class="hero" id="hero">
+        <div class="hero-content">
+            <div class="hero-badge">🤖 Non-Profit Community Robotics</div>
+            <h1>Cary, NC<br><span class="gradient-text">Grant Tracker</span></h1>
+            <p class="hero-subtitle">Live tracking of open grants for your non-profit community robotics team. Verified eligibility, countdown timers, and direct apply links.</p>
+            <div class="hero-stats">
+                <div class="stat" id="stat-open">
+                    <span class="stat-number">0</span>
+                    <span class="stat-label">Open Now</span>
+                </div>
+                <div class="stat" id="stat-upcoming">
+                    <span class="stat-number">0</span>
+                    <span class="stat-label">Upcoming</span>
+                </div>
+                <div class="stat" id="stat-corporate">
+                    <span class="stat-number">0</span>
+                    <span class="stat-label">Corporate</span>
+                </div>
+                <div class="stat" id="stat-total">
+                    <span class="stat-number">0</span>
+                    <span class="stat-label">Total Tracked</span>
+                </div>
+            </div>
+            <a href="#grants" class="hero-cta">
+                View Grants
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 3v10M3 8l5 5 5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Controls Bar -->
+        <section class="controls" id="grants">
+            <div class="controls-inner">
+                <div class="search-box">
+                    <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                    <input type="text" id="search-input" placeholder="Search grants..." aria-label="Search grants">
+                </div>
+                <div class="filter-buttons" role="group" aria-label="Filter grants by status">
+                    <button class="filter-btn active" data-filter="all" id="filter-all">All</button>
+                    <button class="filter-btn" data-filter="open" id="filter-open">🟢 Open</button>
+                    <button class="filter-btn" data-filter="upcoming" id="filter-upcoming">🟡 Upcoming</button>
+                    <button class="filter-btn" data-filter="rolling" id="filter-rolling">🔵 Rolling</button>
+                    <button class="filter-btn" data-filter="corporate" id="filter-corporate">🏢 Corporate</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Grant Cards Grid -->
+        <section class="grants-grid" id="grants-grid" aria-label="Grant listings">
+            <!-- Cards injected by JS -->
+        </section>
+
+        <!-- Empty State -->
+        <div class="empty-state" id="empty-state" hidden>
+            <div class="empty-icon">🔍</div>
+            <h3>No grants match your search</h3>
+            <p>Try a different keyword or filter.</p>
+        </div>
+
+        <!-- Info Banner -->
+        <section class="info-banner">
+            <div class="info-inner">
+                <h2>Eligibility Snapshot</h2>
+                <div class="info-grid">
+                    <div class="info-card">
+                        <div class="info-icon">✅</div>
+                        <h3>Non-Profit Status</h3>
+                        <p>All grants listed accept 501(c)(3) non-profit applicants.</p>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-icon">📍</div>
+                        <h3>Location: Cary, NC</h3>
+                        <p>Grants are available to organizations in Cary / Wake County / North Carolina / Nationwide.</p>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-icon">🤖</div>
+                        <h3>Community Robotics</h3>
+                        <p>Each grant supports STEM education, robotics, or youth enrichment programs.</p>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-icon">📅</div>
+                        <h3>Current as of April 2026</h3>
+                        <p>All deadlines and statuses are verified. Always confirm on the funder's website.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-inner">
+            <p>Cary NC Robotics Grant Tracker &middot; Built for non-profit community robotics teams</p>
+            <p class="footer-note">Disclaimer: Grant information is compiled from public sources and verified as of April 2026. Always confirm details with the granting organization before applying.</p>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
