@@ -1,32 +1,32 @@
 /* ============================================
-   DESIGN SYSTEM — Cary NC Robotics Grant Tracker
+   DESIGN SYSTEM — FRC 5190 Falcon Fury Grant Tracker
    ============================================ */
 
 /* --- CSS Variables --- */
 :root {
-    --bg-primary: #0a0e1a;
-    --bg-secondary: #111827;
-    --bg-card: rgba(17, 24, 39, 0.7);
-    --bg-card-hover: rgba(23, 33, 54, 0.85);
+    --bg-primary: #0d0507;
+    --bg-secondary: #1a0a0e;
+    --bg-card: rgba(26, 10, 14, 0.7);
+    --bg-card-hover: rgba(40, 15, 22, 0.85);
     --bg-glass: rgba(255, 255, 255, 0.04);
     --border-glass: rgba(255, 255, 255, 0.08);
-    --border-accent: rgba(6, 182, 212, 0.3);
+    --border-accent: rgba(155, 27, 48, 0.3);
 
     --text-primary: #f1f5f9;
-    --text-secondary: #94a3b8;
-    --text-muted: #64748b;
+    --text-secondary: #b0a8a9;
+    --text-muted: #7a6b6d;
 
-    --accent-cyan: #06b6d4;
-    --accent-teal: #14b8a6;
+    --accent-cyan: #9B1B30;
+    --accent-teal: #C42847;
     --accent-blue: #3b82f6;
     --accent-violet: #8b5cf6;
     --accent-amber: #f59e0b;
     --accent-emerald: #10b981;
     --accent-rose: #f43f5e;
 
-    --gradient-hero: linear-gradient(135deg, #06b6d4 0%, #8b5cf6 50%, #f43f5e 100%);
-    --gradient-card: linear-gradient(145deg, rgba(6,182,212,0.08) 0%, rgba(139,92,246,0.05) 100%);
-    --gradient-cta: linear-gradient(135deg, #06b6d4, #3b82f6);
+    --gradient-hero: linear-gradient(135deg, #7A1024 0%, #9B1B30 40%, #D4956B 100%);
+    --gradient-card: linear-gradient(145deg, rgba(155,27,48,0.08) 0%, rgba(196,40,71,0.05) 100%);
+    --gradient-cta: linear-gradient(135deg, #9B1B30, #C42847);
 
     --radius-sm: 8px;
     --radius-md: 14px;
@@ -34,7 +34,7 @@
     --radius-xl: 28px;
 
     --shadow-card: 0 4px 24px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(255,255,255,0.04);
-    --shadow-glow: 0 0 40px rgba(6, 182, 212, 0.15);
+    --shadow-glow: 0 0 40px rgba(155, 27, 48, 0.15);
 
     --font: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
     --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
@@ -61,7 +61,7 @@ body {
 }
 
 a { color: var(--accent-cyan); text-decoration: none; transition: color var(--transition); }
-a:hover { color: #22d3ee; }
+a:hover { color: #D4596B; }
 
 /* --- Background Particles --- */
 .bg-particles {
@@ -79,12 +79,12 @@ a:hover { color: #22d3ee; }
     animation: float-particle 20s infinite ease-in-out;
 }
 
-.particle:nth-child(1) { width: 400px; height: 400px; background: var(--accent-cyan); top: -10%; left: -5%; animation-duration: 25s; }
-.particle:nth-child(2) { width: 300px; height: 300px; background: var(--accent-violet); top: 40%; right: -8%; animation-duration: 30s; animation-delay: -5s; }
-.particle:nth-child(3) { width: 250px; height: 250px; background: var(--accent-teal); bottom: 10%; left: 30%; animation-duration: 22s; animation-delay: -10s; }
-.particle:nth-child(4) { width: 180px; height: 180px; background: var(--accent-blue); top: 20%; left: 50%; animation-duration: 28s; animation-delay: -3s; }
-.particle:nth-child(5) { width: 350px; height: 350px; background: var(--accent-rose); bottom: -5%; right: 20%; animation-duration: 35s; animation-delay: -8s; opacity: 0.06; }
-.particle:nth-child(6) { width: 200px; height: 200px; background: var(--accent-amber); top: 60%; left: -5%; animation-duration: 26s; animation-delay: -12s; opacity: 0.08; }
+.particle:nth-child(1) { width: 400px; height: 400px; background: #9B1B30; top: -10%; left: -5%; animation-duration: 25s; }
+.particle:nth-child(2) { width: 300px; height: 300px; background: #C42847; top: 40%; right: -8%; animation-duration: 30s; animation-delay: -5s; }
+.particle:nth-child(3) { width: 250px; height: 250px; background: #D4956B; bottom: 10%; left: 30%; animation-duration: 22s; animation-delay: -10s; }
+.particle:nth-child(4) { width: 180px; height: 180px; background: #7A1024; top: 20%; left: 50%; animation-duration: 28s; animation-delay: -3s; }
+.particle:nth-child(5) { width: 350px; height: 350px; background: #6B0F1A; bottom: -5%; right: 20%; animation-duration: 35s; animation-delay: -8s; opacity: 0.06; }
+.particle:nth-child(6) { width: 200px; height: 200px; background: #C42847; top: 60%; left: -5%; animation-duration: 26s; animation-delay: -12s; opacity: 0.08; }
 
 @keyframes float-particle {
     0%, 100% { transform: translate(0, 0) scale(1); }
@@ -190,12 +190,12 @@ a:hover { color: #22d3ee; }
     font-weight: 600;
     font-size: 1rem;
     transition: transform var(--transition), box-shadow var(--transition);
-    box-shadow: 0 4px 20px rgba(6, 182, 212, 0.3);
+    box-shadow: 0 4px 20px rgba(155, 27, 48, 0.3);
 }
 
 .hero-cta:hover {
     transform: translateY(-2px);
-    box-shadow: 0 6px 28px rgba(6, 182, 212, 0.45);
+    box-shadow: 0 6px 28px rgba(155, 27, 48, 0.45);
     color: #fff;
 }
 
@@ -214,7 +214,7 @@ a:hover { color: #22d3ee; }
     top: 0;
     z-index: 10;
     padding: 1rem 2rem;
-    background: rgba(10, 14, 26, 0.85);
+    background: rgba(13, 5, 7, 0.85);
     backdrop-filter: blur(20px);
     border-bottom: 1px solid var(--border-glass);
 }
@@ -258,7 +258,7 @@ a:hover { color: #22d3ee; }
 .search-box input::placeholder { color: var(--text-muted); }
 .search-box input:focus {
     border-color: var(--accent-cyan);
-    box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.15);
+    box-shadow: 0 0 0 3px rgba(155, 27, 48, 0.15);
 }
 
 .filter-buttons {
@@ -289,7 +289,7 @@ a:hover { color: #22d3ee; }
     background: var(--gradient-cta);
     color: #fff;
     border-color: transparent;
-    box-shadow: 0 2px 12px rgba(6, 182, 212, 0.25);
+    box-shadow: 0 2px 12px rgba(155, 27, 48, 0.25);
 }
 
 /* --- Grant Cards Grid --- */
@@ -457,8 +457,8 @@ a:hover { color: #22d3ee; }
 
 .card-countdown {
     padding: 0.65rem 1rem;
-    background: rgba(6, 182, 212, 0.06);
-    border: 1px solid rgba(6, 182, 212, 0.12);
+    background: rgba(155, 27, 48, 0.06);
+    border: 1px solid rgba(155, 27, 48, 0.12);
     border-radius: var(--radius-sm);
     text-align: center;
 }
@@ -530,7 +530,7 @@ a:hover { color: #22d3ee; }
 
 .btn-apply:hover {
     transform: translateY(-2px);
-    box-shadow: 0 4px 16px rgba(6,182,212,0.35);
+    box-shadow: 0 4px 16px rgba(155,27,48,0.35);
     color: #fff;
 }
 

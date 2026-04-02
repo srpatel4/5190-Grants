@@ -1,5 +1,5 @@
 /* ============================================
-   APP.JS — Cary NC Robotics Grant Tracker
+   APP.JS — FRC 5190 Falcon Fury Grant Tracker
    ============================================ */
 
 // --- Grant Data (verified as of April 1, 2026) ---
