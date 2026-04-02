@@ -260,20 +260,33 @@ const GRANTS = [
     }
 ];
 
-// --- DOM References ---
 const grantsGrid = document.getElementById('grants-grid');
 const searchInput = document.getElementById('search-input');
 const emptyState = document.getElementById('empty-state');
 const filterBtns = document.querySelectorAll('.filter-btn');
 
+// Modal Elements
+const assigneeModal = document.getElementById('assignee-modal');
+const modalClose = document.getElementById('modal-close');
+const assigneeInput = document.getElementById('assignee-name-input');
+const btnAddAssignee = document.getElementById('btn-add-assignee');
+const modalGrantTitle = document.getElementById('modal-grant-title');
+
 let activeFilter = 'all';
+let currentModalGrantId = null;
+
+// --- Data State (localStorage) ---
+let assignments = JSON.parse(localStorage.getItem('frc5190_assignments')) || {};
+// e.g. { "1": ["Alice", "Bob"], "2": ["Charlie"] }
 
 // --- Initialize ---
 function init() {
-    updateHeroStats();
-    renderGrants();
-    bindEvents();
-    startCountdownTimers();
+    if (grantsGrid && searchInput) {
+        updateHeroStats();
+        renderGrants();
+        bindEvents();
+        startCountdownTimers();
+    }
 }
 
 // --- Hero Stats ---
@@ -338,6 +351,14 @@ function buildCardHTML(grant) {
     const statusLabels = { open: 'Open Now', upcoming: 'Upcoming', rolling: 'Rolling', corporate: 'Corporate' };
     const countdown = grant.deadline ? getCountdownString(grant.deadline) : null;
     const isUrgent = grant.deadline && getDaysRemaining(grant.deadline) <= 14 && getDaysRemaining(grant.deadline) > 0;
+    const assignees = assignments[grant.id] || [];
+
+    let assigneesHTML = assignees.map(name => `
+        <span class="assignee-tag">
+            ${name}
+            <button class="remove-assignee" onclick="removeAssignee(${grant.id}, '${name}')" aria-label="Remove ${name}">&times;</button>
+        </span>
+    `).join('');
 
     return `
         <div class="card-header">
@@ -349,6 +370,18 @@ function buildCardHTML(grant) {
         </div>
         <h3 class="card-title">${grant.name}</h3>
         <p class="card-funder">By <strong>${grant.funder}</strong> · ${grant.scope}</p>
+        
+        <!-- Assignees Section -->
+        <div class="card-assignees">
+            <div class="assignees-header">
+                <strong>Assigned:</strong>
+                <button class="btn-edit-assignees" onclick="openAssigneeModal(${grant.id}, '${grant.name.replace(/'/g, "\\'")}')">+ Add</button>
+            </div>
+            <div class="assignees-list">
+                ${assignees.length > 0 ? assigneesHTML : '<span class="detail-label" style="text-transform:none">Unassigned</span>'}
+            </div>
+        </div>
+
         <div class="card-details">
             <div class="detail-item">
                 <span class="detail-label">Amount</span>
@@ -422,18 +455,78 @@ function startCountdownTimers() {
 
 // --- Events ---
 function bindEvents() {
-    searchInput.addEventListener('input', () => {
-        renderGrants();
-    });
-
-    filterBtns.forEach(btn => {
-        btn.addEventListener('click', () => {
-            filterBtns.forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
-            activeFilter = btn.dataset.filter;
+    if (searchInput) {
+        searchInput.addEventListener('input', () => {
             renderGrants();
         });
-    });
+    }
+
+    if (filterBtns) {
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                activeFilter = btn.dataset.filter;
+                renderGrants();
+            });
+        });
+    }
+
+    if (assigneeModal) {
+        modalClose.addEventListener('click', closeModal);
+        assigneeModal.addEventListener('click', (e) => {
+            if (e.target === assigneeModal) closeModal();
+        });
+
+        btnAddAssignee.addEventListener('click', handleAddAssignee);
+        assigneeInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') handleAddAssignee();
+        });
+    }
+}
+
+// --- Assignment Modal Logic ---
+window.openAssigneeModal = function(grantId, grantName) {
+    currentModalGrantId = grantId;
+    modalGrantTitle.textContent = `Assign logic: ${grantName}`;
+    assigneeInput.value = '';
+    assigneeModal.hidden = false;
+    assigneeModal.style.display = 'flex';
+    setTimeout(() => assigneeInput.focus(), 50);
+}
+
+function closeModal() {
+    assigneeModal.hidden = true;
+    assigneeModal.style.display = 'none';
+    currentModalGrantId = null;
+}
+
+function handleAddAssignee() {
+    const name = assigneeInput.value.trim();
+    if (!name || currentModalGrantId === null) return;
+
+    if (!assignments[currentModalGrantId]) {
+        assignments[currentModalGrantId] = [];
+    }
+    
+    // Check dupe
+    if (!assignments[currentModalGrantId].includes(name)) {
+        assignments[currentModalGrantId].push(name);
+        saveAssignments();
+        renderGrants();
+    }
+    closeModal();
+}
+
+window.removeAssignee = function(grantId, name) {
+    if (!assignments[grantId]) return;
+    assignments[grantId] = assignments[grantId].filter(n => n !== name);
+    saveAssignments();
+    renderGrants();
+}
+
+function saveAssignments() {
+    localStorage.setItem('frc5190_assignments', JSON.stringify(assignments));
 }
 
 // --- Boot ---

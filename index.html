@@ -21,6 +21,16 @@
         <div class="particle"></div>
     </div>
 
+    <!-- Global Navigation -->
+    <nav class="navbar">
+        <div class="nav-brand">FRC 5190 Tracker</div>
+        <ul class="nav-links">
+            <li><a href="index.html" class="nav-link active">Grants</a></li>
+            <li><a href="donations.html" class="nav-link">Donations</a></li>
+            <li><a href="volunteering.html" class="nav-link">Volunteering</a></li>
+        </ul>
+    </nav>
+
     <!-- Hero Section -->
     <header class="hero" id="hero">
         <div class="hero-content">
@@ -83,6 +93,23 @@
             <p>Try a different keyword or filter.</p>
         </div>
 
+
+        <!-- Assignee Modal Overlay -->
+        <div class="modal-overlay" id="assignee-modal" hidden>
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 id="modal-grant-title">Assign Team Members</h3>
+                    <button class="modal-close" id="modal-close" aria-label="Close modal">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 1rem;">Type a student or mentor's name and press Add to assign them to this grant.</p>
+                    <div class="assignee-input-group">
+                        <input type="text" id="assignee-name-input" placeholder="e.g. John Doe" aria-label="Assignee name">
+                        <button class="btn-apply" id="btn-add-assignee" style="flex: none; padding: 0.75rem 1rem;">Add</button>
+                    </div>
+                </div>
+            </div>
+        </div>
 
     </main>
 
