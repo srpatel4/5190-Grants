@@ -341,10 +341,33 @@ function renderGrants() {
     filtered.forEach((grant, i) => {
         const card = document.createElement('div');
         card.className = 'grant-card';
-        card.style.animationDelay = `${i * 0.06}s`;
+        // Remove style animationDelay to let intersection observer handle it
         card.innerHTML = buildCardHTML(grant);
         grantsGrid.appendChild(card);
     });
+
+    setupIntersectionObserver();
+}
+
+function setupIntersectionObserver() {
+    const observer = new IntersectionObserver((entries, obs) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('in-view');
+                
+                // Animate progress bar widths after card appears
+                const fill = entry.target.querySelector('.progress-fill');
+                if (fill && fill.dataset.targetWidth) {
+                    setTimeout(() => {
+                        fill.style.width = fill.dataset.targetWidth;
+                    }, 200); // slight delay after card appears
+                }
+                obs.unobserve(entry.target);
+            }
+        });
+    }, { rootMargin: "0px 0px -50px 0px", threshold: 0.1 });
+
+    document.querySelectorAll('.grant-card').forEach(card => observer.observe(card));
 }
 
 function buildCardHTML(grant) {
@@ -392,11 +415,30 @@ function buildCardHTML(grant) {
                 <span class="detail-value">${grant.deadlineLabel}</span>
             </div>
         </div>
-        ${countdown ? `
-        <div class="card-countdown" data-deadline="${grant.deadline}">
-            <span class="countdown-label">Time Remaining</span>
-            <span class="countdown-value ${isUrgent ? 'urgent' : ''}">${countdown}</span>
-        </div>` : ''}
+        ${(() => {
+            if (!grant.deadline) return '';
+            const daysLeft = getDaysRemaining(grant.deadline);
+            if (daysLeft < 0) return `<div class="card-countdown"><span class="countdown-value urgent">Deadline Passed</span></div>`;
+            
+            // Calculate progress (90 days = 100% green, 0 days = 0% red)
+            const progress = Math.max(0, Math.min(100, (daysLeft / 90) * 100));
+            // Invert the physical bar logic requested: Bar stays full but changes color? 
+            // Better: "Time spent": approaches 100% full as deadline nears.
+            // Let's make it a shrinking "time remaining" bar (100% when > 90 days, shrinks towards 0)
+            const isYellow = daysLeft <= 30 && daysLeft > 14;
+            let barColorClass = isUrgent ? 'red' : (isYellow ? 'yellow' : '');
+
+            return `
+            <div class="card-countdown" data-deadline="${grant.deadline}">
+                <div style="display: flex; justify-content: space-between;">
+                    <span class="countdown-label">Time Remaining</span>
+                    <span class="countdown-value ${isUrgent ? 'urgent' : ''}">${countdown}</span>
+                </div>
+                <div class="progress-bar-container">
+                    <div class="progress-fill ${barColorClass}" data-target-width="${progress}%" style="width: 0%;"></div>
+                </div>
+            </div>`;
+        })()}
         <div class="card-eligibility">
             <strong>Eligibility:</strong> ${grant.eligibility}
         </div>
